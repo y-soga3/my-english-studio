@@ -1,0 +1,65 @@
+Note: index.html, login.html, and login.js came from a class exercise.
+The app was connected to my class Firebase project (login-project01).
+
+=== Prompt 1: Understand the class files (explain only) ===
+
+Prompt:
+    This project is "My English Studio", an AI-powered English learning app (HTML, CSS, JavaScript only).
+    The files index.html, login.html, and login.js came from a class exercise and are connected to a Firebase project called "login-project01".
+
+    Task: Only explain, do not change anything.
+    - What does each file do?
+    - Where exactly is the Firebase configuration, and which functions use it?
+    - Are there any private keys, passwords, or tokens in these files?
+    Answer in simple terms.
+
+What Codex did:
+    Explained the class files without changing anything. Found: the code can only create accounts (sign-up), has no login or logout, and index.html does not check whether a user is logged in. The Firebase config is in login.js. No private keys or passwords were found.
+
+=== Prompt 2: Adapt the login page ===
+
+Prompt:
+    This project is "My English Studio", an AI-powered English learning app (HTML, CSS, JavaScript only, no frameworks).
+    Task: Update only the login page (login.html, login.js) and add css/style.css.
+    - Title and text: "My English Studio"
+    - Friendly, calm design for English learners, mobile-friendly
+    - Two separate buttons: "Log in" (signInWithEmailAndPassword) and "Create account" (createUserWithEmailAndPassword)
+    - Show clear error messages on the page (wrong password, email already used, weak password)
+    - After a successful login or sign-up, go to index.html
+    - Do not change the firebaseConfig object. Do not touch index.html yet.
+    - Tell me which files you changed and why.
+
+What Codex did:
+    Redesigned login.html and login.js with separate Log in and Create account buttons, clear error messages, and a mobile-friendly layout. Added css/style.css. The firebaseConfig and index.html were not changed.
+
+Test result (Live Server, test email):
+    - Create account with a short password: error message shown
+    - Create account with a valid password: went to index.html
+    - Log in with the new account: worked
+    - Log in with a wrong password: error message shown
+    - Narrow window (mobile view): looks OK
+    Overall: PASS
+
+=== Prompt 3: Friendlier login error message ===
+
+Prompt:
+    In login.js, change only the error message for a failed login. It should say:
+    "That email and password don't match. If you are new, please click 'Create account'."
+    Do not change anything else. Tell me what you changed.
+
+What Codex did:
+    Changed the failed-login error message in login.js so it tells new users to click "Create account". Nothing else was changed.
+
+Test result:
+    - Log in with a new email: new message shown. PASS
+
+=== Manual change: switched Firebase config ===
+I replaced the class project's firebaseConfig in login.js with the config of my new Firebase project (my-english-studio-ai-tutor), following the instructor's video.
+Test result: (Live Server, test email):
+    - Create account with a short password: error message shown
+    - Create account with a valid password: went to index.html
+    - Log in with the new account: worked
+    - Log in with a wrong password: error message shown
+    - Narrow window (mobile view): looks OK
+    - Firebase Authentication: added two users
+    Overall: PASS
