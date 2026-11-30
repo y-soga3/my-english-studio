@@ -52,6 +52,7 @@ What Codex did:
 
 Test result:
     - Log in with a new email: new message shown. PASS
+Screenshot: screenshots/01_prompt_2-3.png
 
 === Manual change: switched Firebase config ===
 I replaced the class project's firebaseConfig in login.js with the config of my new Firebase project (my-english-studio-ai-tutor), following the instructor's video.
@@ -63,3 +64,4 @@ Test result: (Live Server, test email):
     - Narrow window (mobile view): looks OK
     - Firebase Authentication: added two users
     Overall: PASS
+    Screenshot: screenshots/02_manual_change
