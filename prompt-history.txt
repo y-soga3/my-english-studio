@@ -85,6 +85,26 @@ What Codex did:"Added Firestore to login.js. After sign-up it saves a user docum
 Test result (Live Server):
 - Log in with an existing account: users/{uid} document updated with uid, email, lastLoginAt. No password field. PASS
 - Create account with a new email: createdAt check not done yet
+=
+=== prompt 5
+
+This project is "My English Studio", an AI-powered English learning app (HTML, CSS, JavaScript only).
+
+Task: Turn index.html into the main dashboard page. Layout only.
+- Friendly, calm design that matches css/style.css
+- A welcome heading and four cards: Reading, Listening, Speaking, Writing
+- A section called "Writing Assistant" with a text box and a "Get feedback" button (no function yet), and an empty area underneath for the AI response
+- A "Log out" button (no function yet)
+- Mobile-friendly
+- Do not add any Firebase code. Do not change login.html or login.js.
+Tell me which files you changed and why.
+
+Test result (Live Server):
+- Log in, then the page goes to index.html: PASS
+- Four skill cards visible: PASS
+- Writing Assistant text box, "Get feedback" button, and response area visible: PASS
+- Log out button at top right (no function yet): PASS
+Overall: PASS
 
 
 
