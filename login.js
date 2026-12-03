@@ -4,6 +4,12 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  serverTimestamp,
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyB__gjK9EzjwJy3l_8_mC1lNhCL_imu0ec",
@@ -17,6 +23,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 const form = document.getElementById("auth-form");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
@@ -53,10 +60,24 @@ form.addEventListener("submit", async (event) => {
   });
 
   try {
+    let userCredential;
     if (action === "signup") {
-      await createUserWithEmailAndPassword(auth, email, password);
+      userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      await setDoc(doc(db, "users", user.uid), {
+        uid: user.uid,
+        email: user.email,
+        createdAt: serverTimestamp(),
+        lastLoginAt: serverTimestamp(),
+      });
     } else {
-      await signInWithEmailAndPassword(auth, email, password);
+      userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      await setDoc(doc(db, "users", user.uid), {
+        uid: user.uid,
+        email: user.email,
+        lastLoginAt: serverTimestamp(),
+      }, { merge: true });
     }
     window.location.href = "index.html";
   } catch (error) {

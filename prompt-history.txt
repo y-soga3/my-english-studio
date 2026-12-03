@@ -54,7 +54,7 @@ Test result:
     - Log in with a new email: new message shown. PASS
 Screenshot: screenshots/01_prompt_2-3.png
 
-=== Manual change: switched Firebase config ===
+=== Manual change 01: switched Firebase config ===
 I replaced the class project's firebaseConfig in login.js with the config of my new Firebase project (my-english-studio-ai-tutor), following the instructor's video.
 Test result: (Live Server, test email):
     - Create account with a short password: error message shown
@@ -65,3 +65,26 @@ Test result: (Live Server, test email):
     - Firebase Authentication: added two users
     Overall: PASS
     Screenshot: screenshots/02_manual_change
+
+=== Manual change 02: Create Firebase database ===
+I created a Cloud Firestore in the Firebase.
+
+=== Prompt 4: create users in Cloud Firestore ===
+This project is "My English Studio" (HTML, CSS, JavaScript only, Firebase already connected in login.js).
+
+Task: Add Cloud Firestore to login.js. Change only what is needed.
+- After a successful "Create account": save a document at users/{uid} with uid, email, createdAt, and lastLoginAt (use serverTimestamp()).
+- After a successful "Log in": update the same document's lastLoginAt, using merge so createdAt is not overwritten.
+- Never save the password.
+- Do not change firebaseConfig, the error messages, or the page design.
+Tell me what you changed.
+
+What Codex did:"Added Firestore to login.js. After sign-up it saves a user document, and after login it updates lastLoginAt. The password is never saved.
+
+
+Test result (Live Server):
+- Log in with an existing account: users/{uid} document updated with uid, email, lastLoginAt. No password field. PASS
+- Create account with a new email: createdAt check not done yet
+
+
+
