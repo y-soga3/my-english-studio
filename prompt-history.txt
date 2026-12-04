@@ -86,7 +86,7 @@ Test result (Live Server):
 - Log in with an existing account: users/{uid} document updated with uid, email, lastLoginAt. No password field. PASS
 - Create account with a new email: createdAt check not done yet
 =
-=== prompt 5
+=== prompt 5 create main dashboard page ===
 
 This project is "My English Studio", an AI-powered English learning app (HTML, CSS, JavaScript only).
 
@@ -99,12 +99,75 @@ Task: Turn index.html into the main dashboard page. Layout only.
 - Do not add any Firebase code. Do not change login.html or login.js.
 Tell me which files you changed and why.
 
+What codex did:
+Turned index.html into the dashboard with a welcome heading, four skill cards, a Writing Assistant section, and a Log out button. Layout only. No Firebase code was added.
+
 Test result (Live Server):
 - Log in, then the page goes to index.html: PASS
 - Four skill cards visible: PASS
 - Writing Assistant text box, "Get feedback" button, and response area visible: PASS
 - Log out button at top right (no function yet): PASS
 Overall: PASS
+
+=== Manual change 03: Firebase.json ===
+By deployed in the Firebase Hosting, I added "redirects" and "ignore" in the Firebase.json.
+
+=== prompt 6 identify 81 files deployed in Firebase Hosting ===
+
+Please identify the exact 81 files deployed in my latest Firebase Hosting release.
+Compare my local Firebase Hosting deployment directory and its ignore rules in firebase.json with the deployed release.
+
+Please:
+1. Identify the exact deployment directory.
+2. List all files included in the deployment.
+3. Count the files.
+4. Identify whether README.md, prompt-history.txt, and screenshots/01_prompt_2-3.png were excluded.
+5. Do not modify any files or configuration.
+
+Show me the complete file list.
+
+What Codex did:
+Listed the 8 local deployable files and confirmed the exclusions, but couldn't verify the remote release.
+
+=== Manual change 04:  Firebase Hosting Deployment Optimization ===
+
+Objective
+Reduce unnecessary files deployed to Firebase Hosting and prevent development-related files from being publicly accessible.
+
+Changes Made
+Updated firebase.json
+Added .git/** and .firebase/** to the ignore list.
+Kept exclusions for node_modules, README.md, prompt-history.txt, and screenshots/**.
+Changed the Hosting public directory from "." to "public".
+Added a redirect from / to /login.html using HTTP 302.
+Created a public folder
+Moved login.html into public.
+Moved index.html (Dashboard) into public.
+Moved login.js into public.
+Moved the entire css folder, including style.css, into public.
+Moved the entire images folder into public.
+Moved 404.html into public.
+Checked file paths
+Confirmed the CSS path in login.html: css/style.css.
+Confirmed the JavaScript path in login.html: login.js.
+Confirmed the CSS path in index.html: css/style.css.
+Checked that index.html had no external JavaScript reference or <img> elements.
+Deployed Firebase Hosting
+Ran firebase deploy --only hosting.
+Deployment completed successfully.
+Firebase found and deployed only 8 files in the public directory.
+
+Deployment Result
+
+Before: 81–87 files deployed.
+After: 8 files deployed.
+Status: Successful.
+Verify that the root URL redirects to the login page. : pass
+Verify that login.html loads correctly. : pass
+Verify that index.html loads correctly. : pass
+Test Firebase Authentication protection to ensure users cannot access the dashboard without logging in. : pass
+Confirm that README.md, prompt-history.txt, and screenshots/ remain inaccessible through the live website. pass
+Final Status: All Firebase Hosting deployment and access checks passed.
 
 
 
