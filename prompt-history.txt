@@ -226,7 +226,7 @@ I did not create a Hugging Face token, because the repository and the website ar
 
 Result: The connection works. The live answer is blocked by the free quota until it resets. PARTIAL
 
-Retest after the quota reset: (fill in the date, the reply from Milo, and PASS or FAIL)
+Retest after the quota reset: (Pending – To be tested once the quota is restored.)
 Future improvement: call the model through a small server that keeps the token secret, so visitors do not depend on the free anonymous quota.
 
 === Manual change 08: Create the logo ===
@@ -234,9 +234,10 @@ Future improvement: call the model through a small server that keeps the token s
 Note: This was not a Codex prompt. I made the logo with a free AI tool.
 
 Tool: Perchance (AI Image Generator)
-Art Style: (the style you chose)
+Art Style: 3D Isometric icon
 Prompt used:
-(paste the final prompt exactly as you entered it in the tool)
+Simple flat vector logo icon for an English learning app called "My English Studio": a golden puppy retriever head as followed feature, with a small open book and a speech bubble, warm calm colors (soft yellow, cream, teal), clean rounded shapes, white background, centered, no text
+A modern and adorable Golden Retriever puppy mascot, inspired by high-quality contemporary animated movie character design. Chubby rounded face, soft floppy ears, big expressive warm brown eyes, tiny black nose, gentle friendly smile. Beautiful smooth shapes, clean refined character design, simplified facial features, modern color palette, golden honey fur and cream muzzle. Front-facing head portrait, suitable for a modern educational app brand logo. No vintage cartoon style, no retro animation, no old-fashioned illustration, no sketch, no rough outlines, no excessive details.
 
 Result: public/images/logo.jpeg (a 3D-style golden puppy with an open book and speech bubbles, no text).
 Why this logo: Milo, the puppy tutor, is the mascot of My English Studio.
@@ -244,7 +245,15 @@ Why this logo: Milo, the puppy tutor, is the mascot of My English Studio.
 === Prompt 9: Add the logo to the pages ===
 
 Prompt:
-(paste the whole prompt you sent)
+This project is "My English Studio" (HTML, CSS, JavaScript only). The site files are in the public folder.
+
+Task: Add the logo public/images/logo.jpeg.
+- The image is a square with a teal circle in the middle and a gradient background around it. Show only the circle: use a circular crop (border-radius 50%, overflow hidden, and scale the image so the gradient outside the circle is hidden).
+- Show the logo with the text "My English Studio" in the header of public/login.html and public/index.html.
+- Use the logo as the page favicon too.
+- Add alt text, keep the calm design from css/style.css, and keep it mobile-friendly.
+- Do not change any JavaScript or Firebase code.
+Tell me which files you changed and why.
 
 What Codex did:
 Copied the logo to public/images/logo.jpeg. Updated login.html, index.html, and css/style.css so the header shows the logo (cropped to a circle to hide the gradient background) beside the text "My English Studio". Also added the logo as the favicon on both pages. No JavaScript or Firebase code was changed. Codex did not run tests.
@@ -252,7 +261,7 @@ Copied the logo to public/images/logo.jpeg. Updated login.html, index.html, and 
 Test result (Live Server):
 - Logo shows as a circle in the header of login.html: PASS
 - Logo shows as a circle in the header of index.html: PASS
-- Favicon shows in the browser tab: PASS / FAIL (check this one)
+- Favicon shows in the browser tab: PASS
 Overall: PASS
 
 === Prompt 10: Add the contact page ===
@@ -269,15 +278,61 @@ Task: Add a third page, public/contact.html.
 Tell me which files you changed and why.
 
 What Codex did:
-(paste Codex's summary here: which files it created or changed, and why)
+What Codex did:
+Created public/contact.html with the shared logo header, an "About" paragraph, a form with name, email, and message fields, and a "Back to dashboard" link. When Send is pressed, the page shows "Thanks! This form is for demonstration." and nothing is sent or stored. Also added a "Contact" link to public/index.html and new header and form styles to css/style.css. No JavaScript login code or Firebase code was changed. Codex did not run tests.
 
 Test result (Live Server):
 - The logo shows on the contact page: PASS
 - Entered a name, email, and message and pressed Send: the demonstration message appeared at the bottom of the page: PASS
-- "Contact" link on the dashboard: PASS / FAIL (check)
-- "Back to dashboard" link on the contact page: PASS / FAIL (check)
+- "Contact" link on the dashboard: PASS 
+- "Back to dashboard" link on the contact page: PASS
 Overall: PASS
 
 Note:
 The contact form does not send or store anything. It is a demonstration page for the third page requirement.
 I decided the logo should be the link back to the dashboard, and that leaving a half-filled form should ask for confirmation. I handle this in Prompt 11.
+
+=== Prompt 11: Logo as home link and contact form checks ===
+
+Prompt:
+This project is "My English Studio" (HTML, CSS, JavaScript only). The site files are in the public folder. public/contact.html already exists.
+
+Task 1: Make the logo and the "My English Studio" text in the header a link.
+- On public/index.html and public/contact.html, the link goes to index.html (the dashboard).
+- On public/login.html, the link goes to login.html (do not link to the dashboard from the login page).
+- Add aria-label "My English Studio home", no underline on the text, and keep the current design.
+
+Task 2: Update public/contact.html only.
+- Remove the separate "Back to dashboard" link.
+- Add simple form checks: name, email, and message are required, and the email field must look like an email. Show friendly error text under the field instead of a browser popup.
+- Keep the demonstration message after a valid "Send".
+- Add a leave confirmation. If the user clicks the logo link while any field has text and the message has not been sent yet, do not leave right away. Show a small dialog (use the HTML dialog element, styled to match the calm design) with the text "Leave this page? Your message has not been sent." and two buttons: "Stay" and "Leave". "Stay" closes the dialog, and "Leave" goes to index.html.
+- If all fields are empty, or the message was already sent, the logo link works normally with no dialog.
+- Make the dialog keyboard accessible: Escape closes it, and focus goes to the "Stay" button.
+
+Do not change login.js or any Firebase code.
+Tell me what you changed and why.
+
+What Codex did:
+Made the logo and the "My English Studio" text a link in the header of login.html, index.html, and contact.html. On the dashboard and the contact page the link goes to the dashboard. On the login page it goes to the login page. The links have an accessible label and no underline.
+On the contact page, removed the "Back to dashboard" link and added form checks for the required fields and the email format. The demonstration message still appears after a valid Send. If a field has text and the message has not been sent, clicking the logo opens a styled dialog. "Stay" or Escape closes it, and "Leave" goes to the dashboard. If the form is empty or already sent, the logo goes straight to the dashboard.
+Changed login.html, index.html, contact.html, and css/style.css. No login JavaScript or Firebase code was changed. Codex did not run tests.
+
+Test result (Live Server):
+- Contact page, empty form, click the logo: goes to the dashboard: PASS
+- Typed text without sending, click the logo: the dialog appears. Stay keeps my text. Leave goes to the dashboard: PASS
+- Send with a bad email: friendly error shown under the field: PASS
+- Valid Send, then click the logo: no dialog: PASS
+- Login page: the logo does not open the dashboard: PASS 
+Overall: PASS
+
+=== Prompt12 ===
+
+This project is "My English Studio" (HTML, CSS, JavaScript only). The site files are in the public folder.
+
+Task: Update the four skill cards on public/index.html (Reading, Listening, Speaking, Writing) because only Writing is available in this version.
+- Writing: show it as the selected skill (stronger color and a clear border, with aria-current="true"). Clicking it scrolls smoothly to the Writing Assistant section.
+- Reading, Listening, Speaking: show them in a softer color with a small "Coming soon" badge. Clicking one shows a short friendly message near the cards: "Coming soon: this skill is planned for a future version." Do not navigate to another page.
+- Make all four cards keyboard accessible (real buttons, visible focus), keep the calm design from css/style.css, and keep it mobile-friendly.
+- Do not change the Get feedback code, the Log out button, login.js, or any Firebase code.
+Tell me what you changed and why.
