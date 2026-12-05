@@ -158,3 +158,5 @@ The full text of every prompt, with test results, is in [`prompt-history.txt`](p
 ## 10. Security note
 
 No passwords, API keys, tokens, `.env` files, or private keys are in this repository. The Firebase web config in `public/login.js` is meant to be public. Passwords are handled only by Firebase Authentication. I did not use any Hugging Face token.
+
+- Demo video: AI_project_yurie-soga.mp4 (submitted on Brightspace)

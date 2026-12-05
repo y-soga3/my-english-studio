@@ -382,3 +382,4 @@ Test result (my own screen, Live Server):
 - Clicking Reading and then Listening quickly shows only one message: PASS
 - Tab and Shift+Tab reach the four skill buttons on every round: PASS
 Overall: PASS
+
