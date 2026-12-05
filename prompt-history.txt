@@ -228,3 +228,29 @@ Result: The connection works. The live answer is blocked by the free quota until
 
 Retest after the quota reset: (fill in the date, the reply from Milo, and PASS or FAIL)
 Future improvement: call the model through a small server that keeps the token secret, so visitors do not depend on the free anonymous quota.
+
+=== Manual change 08: Create the logo ===
+
+Note: This was not a Codex prompt. I made the logo with a free AI tool.
+
+Tool: Perchance (AI Image Generator)
+Art Style: (the style you chose)
+Prompt used:
+(paste the final prompt exactly as you entered it in the tool)
+
+Result: public/images/logo.jpeg (a 3D-style golden puppy with an open book and speech bubbles, no text).
+Why this logo: Milo, the puppy tutor, is the mascot of My English Studio.
+
+=== Prompt 9: Add the logo to the pages ===
+
+Prompt:
+(paste the whole prompt you sent)
+
+What Codex did:
+Copied the logo to public/images/logo.jpeg. Updated login.html, index.html, and css/style.css so the header shows the logo (cropped to a circle to hide the gradient background) beside the text "My English Studio". Also added the logo as the favicon on both pages. No JavaScript or Firebase code was changed. Codex did not run tests.
+
+Test result (Live Server):
+- Logo shows as a circle in the header of login.html: PASS
+- Logo shows as a circle in the header of index.html: PASS
+- Favicon shows in the browser tab: PASS / FAIL (check this one)
+Overall: PASS

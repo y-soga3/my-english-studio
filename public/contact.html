@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7f3">
+    <title>Contact | My English Studio</title>
+    <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="contact-shell">
+        <header class="contact-topbar">
+            <div class="brand">
+                <span class="brand-logo-crop">
+                    <img src="images/logo.jpeg" alt="My English Studio logo">
+                </span>
+                <span>My English Studio</span>
+            </div>
+            <a class="header-link" href="index.html">Back to dashboard</a>
+        </header>
+
+        <section class="contact-card" aria-labelledby="about-title">
+            <p class="eyebrow">A little practice goes a long way</p>
+            <h1 id="about-title">About My English Studio</h1>
+            <p>My English Studio is a calm, supportive place for high school students to practise English, build confidence, and grow their reading, writing, listening, and speaking skills.</p>
+
+            <h2 id="contact-title">Contact us</h2>
+            <form class="contact-form" id="contact-form">
+                <div class="form-field">
+                    <label for="contact-name">Name</label>
+                    <input id="contact-name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="form-field">
+                    <label for="contact-email">Email</label>
+                    <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="form-field">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" name="message" required></textarea>
+                </div>
+                <button class="button button-primary" type="submit">Send</button>
+            </form>
+            <p class="contact-success" id="contact-success" aria-live="polite" hidden>Thanks! This form is for demonstration.</p>
+        </section>
+    </main>
+
+    <script type="module">
+        const contactForm = document.getElementById("contact-form");
+        const confirmation = document.getElementById("contact-success");
+
+        contactForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            confirmation.hidden = false;
+        });
+    </script>
+</body>
+</html>
