@@ -79,12 +79,13 @@ Task: Add Cloud Firestore to login.js. Change only what is needed.
 - Do not change firebaseConfig, the error messages, or the page design.
 Tell me what you changed.
 
-What Codex did:"Added Firestore to login.js. After sign-up it saves a user document, and after login it updates lastLoginAt. The password is never saved.
+What Codex did: Added Firestore to login.js. After sign-up it saves a user document, and after login it updates lastLoginAt. The password is never saved.
 
 
 Test result (Live Server):
 - Log in with an existing account: users/{uid} document updated with uid, email, lastLoginAt. No password field. PASS
 - Create account with a new email: createdAt check not done yet
+Create account with a new email on the live site: all four fields saved. PASS
 
 === Prompt 5: Create main dashboard page ===
 
@@ -278,7 +279,6 @@ Task: Add a third page, public/contact.html.
 Tell me which files you changed and why.
 
 What Codex did:
-What Codex did:
 Created public/contact.html with the shared logo header, an "About" paragraph, a form with name, email, and message fields, and a "Back to dashboard" link. When Send is pressed, the page shows "Thanks! This form is for demonstration." and nothing is sent or stored. Also added a "Contact" link to public/index.html and new header and form styles to css/style.css. No JavaScript login code or Firebase code was changed. Codex did not run tests.
 
 Test result (Live Server):
@@ -326,7 +326,7 @@ Test result (Live Server):
 - Login page: the logo does not open the dashboard: PASS 
 Overall: PASS
 
-=== Prompt12 ===
+=== Prompt 12: Skill cards (undone) ===
 
 This project is "My English Studio" (HTML, CSS, JavaScript only). The site files are in the public folder.
 
@@ -336,6 +336,9 @@ Task: Update the four skill cards on public/index.html (Reading, Listening, Spea
 - Make all four cards keyboard accessible (real buttons, visible focus), keep the calm design from css/style.css, and keep it mobile-friendly.
 - Do not change the Get feedback code, the Log out button, login.js, or any Firebase code.
 Tell me what you changed and why.
+
+What Codex did:
+Made Writing the selected skill with a thick border, made Reading, Listening, and Speaking softer with "Coming soon" badges, and added the message. Only public/index.html was changed. Codex did not run tests.
 
 Test result (Live Server):
 - Clicking a skill: the selected look does not move. The thick border always looks like Writing is selected: FAIL
@@ -350,16 +353,32 @@ Fix: I undid this change in Codex (Undo) and wrote a more detailed prompt (Promp
 Note: Prompt 12 was undone because of four problems (see Prompt 12). This is the more detailed prompt that replaced it.
 
 Prompt:
-(paste the whole Prompt 13 exactly as you sent it)
+This project is "My English Studio" (HTML, CSS, JavaScript only). The site files are in the public folder.
+
+Task: Rework the four skill cards (Reading, Listening, Speaking, Writing) and the Writing Assistant section in public/index.html. Only Writing is available in this version.
+
+Behavior:
+1. When the page loads: no skill is selected, and the Writing Assistant section is hidden (use the hidden attribute). Reading, Listening, and Speaking show a small "Coming soon" badge and a softer color.
+2. Clicking Writing: Writing becomes the selected skill, the Writing Assistant section is shown, the page scrolls smoothly to it, and focus moves to its text box. Any "Coming soon" message is hidden.
+3. Clicking Reading, Listening, or Speaking: that card becomes the selected skill, the Writing Assistant section is hidden again (text already typed stays in the text box), and the message "Coming soon: this skill is planned for a future version." appears near the cards.
+4. The message hides by itself after 4 seconds. Clicking another skill replaces the text and restarts the timer, so messages never stack. Give the message role="status".
+5. The selected look (stronger color, a thick border, bold label, and aria-current="true") must be controlled by one class that JavaScript moves to the clicked card. It must never be a default style of the Writing card. Only one card is selected at a time.
+
+Keyboard:
+6. Use real <button> elements. Tab and Shift+Tab must move through the four skill buttons every time, not only the first time after page load, including after Writing has been clicked and the Writing Assistant is open. The order is: the four skill buttons, then the text box, then the Get feedback button. Do not trap focus, do not use tabindex values above 0, and do not call focus() after the first click. Enter and Space activate each button. Keep a clearly visible focus outline.
+
+Do not change the Get feedback code, the Log out button, login.js, or any Firebase code. Keep the calm design and the mobile layout.
+After the change, check the behavior in a browser if you can, and tell me how you checked it. If you cannot test it, say so.
+Tell me what you changed and why, and what the cause of the Tab key problem was, if you find one.
 
 What Codex did:
 Changed only public/index.html. The four skill cards are now real buttons (before, they were article elements, which the keyboard cannot select, so Tab skipped them). The Writing Assistant starts hidden. Clicking a skill selects it through one .is-selected class and updates aria-current. Clicking Writing shows the assistant, scrolls to it, and moves focus to its text box. Clicking Reading, Listening, or Speaking hides the assistant and shows the "Coming soon" message. The message hides after four seconds, and switching skills restarts the timer. Text typed in the box stays when the assistant is hidden.
 Codex also checked the page in headless Chrome. I approved each command it ran. The Get feedback button was not pressed.
 
 Test result (my own screen, Live Server):
-- The Writing Assistant is hidden when the page opens, and no skill is selected: (check)
-- Clicking Writing selects it, shows the assistant, and moves the cursor to the text box: (check)
-- Clicking Reading moves the selected look to Reading, hides the assistant, and the message disappears after about 4 seconds: (check)
-- Clicking Reading and then Listening quickly shows only one message: (check)
-- Tab and Shift+Tab reach the four skill buttons on every round: (check)
-Overall: (PASS or FAIL after testing)
+- The Writing Assistant is hidden when the page opens, and no skill is selected: PASS
+- Clicking Writing selects it, shows the assistant, and moves the cursor to the text box:PASS
+- Clicking Reading moves the selected look to Reading, hides the assistant, and the message disappears after about 4 seconds: PASS
+- Clicking Reading and then Listening quickly shows only one message: PASS
+- Tab and Shift+Tab reach the four skill buttons on every round: PASS
+Overall: PASS
