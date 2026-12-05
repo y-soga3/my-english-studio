@@ -336,3 +336,30 @@ Task: Update the four skill cards on public/index.html (Reading, Listening, Spea
 - Make all four cards keyboard accessible (real buttons, visible focus), keep the calm design from css/style.css, and keep it mobile-friendly.
 - Do not change the Get feedback code, the Log out button, login.js, or any Firebase code.
 Tell me what you changed and why.
+
+Test result (Live Server):
+- Clicking a skill: the selected look does not move. The thick border always looks like Writing is selected: FAIL
+- The Writing Assistant is shown from the start: FAIL
+- The Tab key reaches the skill buttons only on the first pass: FAIL
+- The "Coming soon" message stays on the page: FAIL
+Problem: my prompt did not say that nothing is selected at first, that the Writing Assistant starts hidden, or when the message should disappear.
+Fix: I undid this change in Codex (Undo) and wrote a more detailed prompt (Prompt 13).
+
+=== Prompt 13: Rework the skill cards and the Writing Assistant ===
+
+Note: Prompt 12 was undone because of four problems (see Prompt 12). This is the more detailed prompt that replaced it.
+
+Prompt:
+(paste the whole Prompt 13 exactly as you sent it)
+
+What Codex did:
+Changed only public/index.html. The four skill cards are now real buttons (before, they were article elements, which the keyboard cannot select, so Tab skipped them). The Writing Assistant starts hidden. Clicking a skill selects it through one .is-selected class and updates aria-current. Clicking Writing shows the assistant, scrolls to it, and moves focus to its text box. Clicking Reading, Listening, or Speaking hides the assistant and shows the "Coming soon" message. The message hides after four seconds, and switching skills restarts the timer. Text typed in the box stays when the assistant is hidden.
+Codex also checked the page in headless Chrome. I approved each command it ran. The Get feedback button was not pressed.
+
+Test result (my own screen, Live Server):
+- The Writing Assistant is hidden when the page opens, and no skill is selected: (check)
+- Clicking Writing selects it, shows the assistant, and moves the cursor to the text box: (check)
+- Clicking Reading moves the selected look to Reading, hides the assistant, and the message disappears after about 4 seconds: (check)
+- Clicking Reading and then Listening quickly shows only one message: (check)
+- Tab and Shift+Tab reach the four skill buttons on every round: (check)
+Overall: (PASS or FAIL after testing)
