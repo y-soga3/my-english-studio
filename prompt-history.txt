@@ -254,3 +254,30 @@ Test result (Live Server):
 - Logo shows as a circle in the header of index.html: PASS
 - Favicon shows in the browser tab: PASS / FAIL (check this one)
 Overall: PASS
+
+=== Prompt 10: Add the contact page ===
+
+Prompt:
+This project is "My English Studio" (HTML, CSS, JavaScript only). The site files are in the public folder.
+
+Task: Add a third page, public/contact.html.
+- Use the same header (logo and "My English Studio") and the calm design from css/style.css
+- Show a short "About My English Studio" paragraph and a contact form with name, email, and message fields and a "Send" button
+- Do not send or store the form anywhere. When "Send" is pressed, show a friendly message on the page: "Thanks! This form is for demonstration."
+- Add a "Contact" link in the header of public/index.html and a "Back to dashboard" link on the contact page
+- Do not change login.js or any Firebase code
+Tell me which files you changed and why.
+
+What Codex did:
+(paste Codex's summary here: which files it created or changed, and why)
+
+Test result (Live Server):
+- The logo shows on the contact page: PASS
+- Entered a name, email, and message and pressed Send: the demonstration message appeared at the bottom of the page: PASS
+- "Contact" link on the dashboard: PASS / FAIL (check)
+- "Back to dashboard" link on the contact page: PASS / FAIL (check)
+Overall: PASS
+
+Note:
+The contact form does not send or store anything. It is a demonstration page for the third page requirement.
+I decided the logo should be the link back to the dashboard, and that leaving a half-filled form should ask for confirmation. I handle this in Prompt 11.

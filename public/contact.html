@@ -7,17 +7,48 @@
     <title>Contact | My English Studio</title>
     <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .contact-form .field-error {
+            margin: 7px 0 0;
+            color: #9a3f35;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .contact-form [aria-invalid="true"] {
+            border-color: #c96b60;
+        }
+
+        .leave-dialog {
+            width: min(calc(100% - 32px), 420px);
+            padding: 28px;
+            border: 1px solid rgba(65, 93, 75, 0.16);
+            border-radius: 20px;
+            background: #fff;
+            color: #24352e;
+            box-shadow: 0 24px 70px rgba(48, 72, 56, 0.2);
+        }
+
+        .leave-dialog::backdrop { background: rgba(36, 53, 46, 0.35); }
+        .leave-dialog p { margin: 0; color: #34483b; font-size: 16px; line-height: 1.6; }
+        .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+        .dialog-actions .button { min-width: 88px; }
+
+        @media (max-width: 480px) {
+            .leave-dialog { padding: 24px 20px; }
+            .dialog-actions { gap: 8px; }
+        }
+    </style>
 </head>
 <body>
     <main class="contact-shell">
         <header class="contact-topbar">
-            <div class="brand">
+            <a class="brand brand-home-link" id="brand-home-link" href="index.html" aria-label="My English Studio home">
                 <span class="brand-logo-crop">
                     <img src="images/logo.jpeg" alt="My English Studio logo">
                 </span>
                 <span>My English Studio</span>
-            </div>
-            <a class="header-link" href="index.html">Back to dashboard</a>
+            </a>
         </header>
 
         <section class="contact-card" aria-labelledby="about-title">
@@ -26,18 +57,21 @@
             <p>My English Studio is a calm, supportive place for high school students to practise English, build confidence, and grow their reading, writing, listening, and speaking skills.</p>
 
             <h2 id="contact-title">Contact us</h2>
-            <form class="contact-form" id="contact-form">
+            <form class="contact-form" id="contact-form" novalidate>
                 <div class="form-field">
                     <label for="contact-name">Name</label>
-                    <input id="contact-name" name="name" type="text" autocomplete="name" required>
+                    <input id="contact-name" name="name" type="text" autocomplete="name" aria-describedby="contact-name-error" required>
+                    <p class="field-error" id="contact-name-error" aria-live="polite" hidden></p>
                 </div>
                 <div class="form-field">
                     <label for="contact-email">Email</label>
-                    <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                    <input id="contact-email" name="email" type="email" autocomplete="email" aria-describedby="contact-email-error" required>
+                    <p class="field-error" id="contact-email-error" aria-live="polite" hidden></p>
                 </div>
                 <div class="form-field">
                     <label for="contact-message">Message</label>
-                    <textarea id="contact-message" name="message" required></textarea>
+                    <textarea id="contact-message" name="message" aria-describedby="contact-message-error" required></textarea>
+                    <p class="field-error" id="contact-message-error" aria-live="polite" hidden></p>
                 </div>
                 <button class="button button-primary" type="submit">Send</button>
             </form>
@@ -45,13 +79,84 @@
         </section>
     </main>
 
+    <dialog class="leave-dialog" id="leave-dialog" aria-labelledby="leave-dialog-message">
+        <p id="leave-dialog-message">Leave this page? Your message has not been sent.</p>
+        <div class="dialog-actions">
+            <button class="button button-secondary" id="stay-button" type="button">Stay</button>
+            <button class="button button-primary" id="leave-button" type="button">Leave</button>
+        </div>
+    </dialog>
+
     <script type="module">
         const contactForm = document.getElementById("contact-form");
         const confirmation = document.getElementById("contact-success");
+        const homeLink = document.getElementById("brand-home-link");
+        const leaveDialog = document.getElementById("leave-dialog");
+        const stayButton = document.getElementById("stay-button");
+        const leaveButton = document.getElementById("leave-button");
+        const fields = {
+            name: document.getElementById("contact-name"),
+            email: document.getElementById("contact-email"),
+            message: document.getElementById("contact-message"),
+        };
+        const errors = {
+            name: document.getElementById("contact-name-error"),
+            email: document.getElementById("contact-email-error"),
+            message: document.getElementById("contact-message-error"),
+        };
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        let messageSent = false;
+        let hasTriedSubmit = false;
+
+        function validateField(fieldName) {
+            const field = fields[fieldName];
+            const value = field.value.trim();
+            let errorText = "";
+
+            if (!value) {
+                errorText = `Please enter your ${fieldName}.`;
+            } else if (fieldName === "email" && !emailPattern.test(value)) {
+                errorText = "Please enter a valid email address.";
+            }
+
+            errors[fieldName].textContent = errorText;
+            errors[fieldName].hidden = !errorText;
+            field.setAttribute("aria-invalid", String(Boolean(errorText)));
+            return !errorText;
+        }
+
+        function validateForm() {
+            return Object.keys(fields).map(validateField).every(Boolean);
+        }
 
         contactForm.addEventListener("submit", (event) => {
             event.preventDefault();
+            hasTriedSubmit = true;
+            if (!validateForm()) {
+                fields[Object.keys(fields).find((fieldName) => errors[fieldName].hidden === false)].focus();
+                return;
+            }
+
+            messageSent = true;
             confirmation.hidden = false;
+        });
+
+        contactForm.addEventListener("input", () => {
+            if (hasTriedSubmit) validateForm();
+        });
+
+        homeLink.addEventListener("click", (event) => {
+            const hasText = Object.values(fields).some((field) => field.value.trim() !== "");
+            if (!hasText || messageSent) return;
+
+            event.preventDefault();
+            leaveDialog.showModal();
+            stayButton.focus();
+        });
+
+        stayButton.addEventListener("click", () => leaveDialog.close());
+        leaveButton.addEventListener("click", () => {
+            window.location.href = "index.html";
         });
     </script>
 </body>

@@ -65,6 +65,12 @@ body {
     letter-spacing: -0.4px;
 }
 
+.brand-home-link,
+.brand-home-link:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
 .brand .brand-logo-crop { width: 42px; height: 42px; }
 
 .header-link {
@@ -92,6 +98,12 @@ body {
     justify-content: center;
     gap: 12px;
     margin: 0 0 23px;
+}
+
+.login-brand .brand-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .login-brand .brand-logo-crop {
@@ -278,7 +290,7 @@ input:focus {
 @media (max-width: 480px) {
     .page-shell { padding: 18px 14px; }
     .login-card { padding: 34px 24px 27px; border-radius: 23px; }
-    .login-brand { gap: 9px; }
+    .login-brand .brand-home-link { gap: 9px; }
     .login-brand .brand-logo-crop { width: 48px; height: 48px; }
     .contact-shell { padding: 18px 14px 32px; }
     .contact-topbar { flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
