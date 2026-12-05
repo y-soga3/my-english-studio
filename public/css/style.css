@@ -38,19 +38,38 @@ body {
     text-align: center;
 }
 
-.brand-mark {
-    display: grid;
+.brand-logo-crop {
+    display: block;
+    flex: 0 0 auto;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.brand-logo-crop img {
+    display: block;
+    width: 145%;
+    height: 145%;
+    max-width: none;
+    object-fit: cover;
+    transform: translate(-15.5%, -15.5%);
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 23px;
+}
+
+.login-brand .brand-logo-crop {
     width: 58px;
     height: 58px;
-    margin: 0 auto 23px;
-    place-items: center;
-    border-radius: 19px;
-    background: #e4f0e5;
-    color: #3c7250;
-    font-family: "Manrope", sans-serif;
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: -2px;
+}
+
+.login-brand h1 {
+    font-size: clamp(20px, 5.4vw, 27px);
+    letter-spacing: -0.9px;
 }
 
 .eyebrow {
@@ -167,6 +186,8 @@ input:focus {
 @media (max-width: 480px) {
     .page-shell { padding: 18px 14px; }
     .login-card { padding: 34px 24px 27px; border-radius: 23px; }
+    .login-brand { gap: 9px; }
+    .login-brand .brand-logo-crop { width: 48px; height: 48px; }
     .intro { margin-bottom: 25px; }
 }
 

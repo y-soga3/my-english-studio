@@ -85,9 +85,10 @@ What Codex did:"Added Firestore to login.js. After sign-up it saves a user docum
 Test result (Live Server):
 - Log in with an existing account: users/{uid} document updated with uid, email, lastLoginAt. No password field. PASS
 - Create account with a new email: createdAt check not done yet
-=
-=== prompt 5 create main dashboard page ===
 
+=== Prompt 5: Create main dashboard page ===
+
+Prompt:
 This project is "My English Studio", an AI-powered English learning app (HTML, CSS, JavaScript only).
 
 Task: Turn index.html into the main dashboard page. Layout only.
@@ -99,7 +100,7 @@ Task: Turn index.html into the main dashboard page. Layout only.
 - Do not add any Firebase code. Do not change login.html or login.js.
 Tell me which files you changed and why.
 
-What codex did:
+What Codex did:
 Turned index.html into the dashboard with a welcome heading, four skill cards, a Writing Assistant section, and a Log out button. Layout only. No Firebase code was added.
 
 Test result (Live Server):
@@ -109,11 +110,13 @@ Test result (Live Server):
 - Log out button at top right (no function yet): PASS
 Overall: PASS
 
-=== Manual change 03: Firebase.json ===
-By deployed in the Firebase Hosting, I added "redirects" and "ignore" in the Firebase.json.
+=== Manual change 03: firebase.json ===
 
-=== prompt 6 identify 81 files deployed in Firebase Hosting ===
+While deploying to Firebase Hosting, I added a redirect and an ignore list to firebase.json.
 
+=== Prompt 6: Check which files were deployed (investigation) ===
+
+Prompt:
 Please identify the exact 81 files deployed in my latest Firebase Hosting release.
 Compare my local Firebase Hosting deployment directory and its ignore rules in firebase.json with the deployed release.
 
@@ -127,47 +130,101 @@ Please:
 Show me the complete file list.
 
 What Codex did:
-Listed the 8 local deployable files and confirmed the exclusions, but couldn't verify the remote release.
+Listed the 8 local deployable files and confirmed the exclusions, but could not verify the remote release.
 
-=== Manual change 04:  Firebase Hosting Deployment Optimization ===
+=== Manual change 04: Firebase Hosting deployment optimization ===
 
-Objective
-Reduce unnecessary files deployed to Firebase Hosting and prevent development-related files from being publicly accessible.
+Note: This was not a Codex prompt. I followed step-by-step guidance from ChatGPT and ran the steps myself.
 
-Changes Made
-Updated firebase.json
-Added .git/** and .firebase/** to the ignore list.
-Kept exclusions for node_modules, README.md, prompt-history.txt, and screenshots/**.
-Changed the Hosting public directory from "." to "public".
-Added a redirect from / to /login.html using HTTP 302.
-Created a public folder
-Moved login.html into public.
-Moved index.html (Dashboard) into public.
-Moved login.js into public.
-Moved the entire css folder, including style.css, into public.
-Moved the entire images folder into public.
-Moved 404.html into public.
-Checked file paths
-Confirmed the CSS path in login.html: css/style.css.
-Confirmed the JavaScript path in login.html: login.js.
-Confirmed the CSS path in index.html: css/style.css.
-Checked that index.html had no external JavaScript reference or <img> elements.
-Deployed Firebase Hosting
-Ran firebase deploy --only hosting.
-Deployment completed successfully.
-Firebase found and deployed only 8 files in the public directory.
+Problem:
+The first deploys uploaded 81 to 87 files, including my .git folder. The live site showed .git/config at /.git/config.
 
-Deployment Result
+Changes made:
+- Updated firebase.json:
+  - Added .git/** and .firebase/** to the ignore list.
+  - Kept exclusions for node_modules, README.md, prompt-history.txt, and screenshots/**.
+  - Changed the Hosting public directory from "." to "public".
+  - Added a redirect from / to /login.html (HTTP 302).
+- Created a public folder and moved these into it: login.html, index.html (dashboard), login.js, 404.html, the css folder, and the images folder.
+- Checked the file paths (css/style.css and login.js) in login.html and index.html.
+- Added .firebase/ to .gitignore.
+- Ran: firebase deploy --only hosting
 
-Before: 81–87 files deployed.
-After: 8 files deployed.
-Status: Successful.
-Verify that the root URL redirects to the login page. : pass
-Verify that login.html loads correctly. : pass
-Verify that index.html loads correctly. : pass
-Test Firebase Authentication protection to ensure users cannot access the dashboard without logging in. : pass
-Confirm that README.md, prompt-history.txt, and screenshots/ remain inaccessible through the live website. pass
-Final Status: All Firebase Hosting deployment and access checks passed.
+Result:
+- Before: 81-87 files deployed. After: 8 files deployed.
 
+Test result (live site):
+- Root URL redirects to the login page: PASS
+- login.html loads correctly: PASS
+- index.html loads correctly: PASS
+- Create account on the live site: PASS (a new users document with uid, email, createdAt, and lastLoginAt appeared in Firestore)
+- README.md, prompt-history.txt, and screenshots/ are not accessible on the live site: PASS
+- Dashboard access without logging in: index.html can still be opened directly, because the dashboard does not check login yet. Future improvement: login check and working logout.
+Overall: Hosting PASS, dashboard login protection not done
 
+=== Manual test 05: Test the Milo prompt in a Hugging Face Space ===
 
+Note: This was not a Codex prompt. I tested in my browser before connecting the app.
+
+I opened the public Space huggingface-projects/gemma-4-e4b-it (Gemma 4 E4B) and sent Milo's system prompt together with this sentence:
+"I think the story is good."
+
+Result: Milo replied in under 5 seconds, in 3 sentences, with a dog-like "Woof", suggested stronger words ("compelling", "impactful"), and ended with an open-ended question. There were no emojis or symbols. PASS
+I also found that the Space has a "System prompt" box in its Settings.
+Why this Space: it is public, needs no token, and follows the Milo rules.
+
+=== Prompt 7: Connect Get feedback to a Hugging Face Space ===
+
+Prompt:
+This project is "My English Studio" (HTML, CSS, JavaScript only). The site files are in the public folder.
+
+Task: Connect the Writing Assistant "Get feedback" button in public/index.html to the public Hugging Face Space "huggingface-projects/gemma-4-e4b-it".
+- Use the `@gradio/client` library loaded from a CDN, pinned to a specific stable version. Use a script type="module".
+- First, call view_api() on the Space and tell me the endpoint name and its parameters.
+- Do NOT use any token or API key.
+- Send the user's text as the message. Send MILO_SYSTEM_PROMPT from public/milo-prompt.js as the system prompt. Turn Thinking off, set max new tokens to 200, and temperature to 0.7.
+- Show "Milo is thinking..." while waiting, then show Milo's reply in the response area under the text box.
+- If the Space fails or is busy, show a friendly message: "Milo is busy right now. Please try again in a moment."
+- Do not change login.js, firebase.json, or any Firebase code.
+Tell me what you changed and why.
+
+What Codex did:
+Codex asked my permission to install the public Gradio client in a temporary folder (/tmp) so it could call view_api() on the Space. I allowed it once. It found the /chat endpoint and its parameters (text, files, history, thinking, max_new_tokens, image_token_budget, system_prompt, temperature, top_p, top_k, repetition_penalty). Then it asked how to proceed, because public/milo-prompt.js did not exist yet. I chose "I'll add public/milo-prompt.js". Codex made no file changes.
+
+Test result: Not tested. No files were changed.
+
+=== Manual change 06: Create public/milo-prompt.js ===
+
+Note: This was not a Codex prompt. Codex needed the file, so I created it myself.
+
+I created public/milo-prompt.js. It exports MILO_SYSTEM_PROMPT, the system prompt for Milo, the golden retriever English study buddy.
+(The full Milo prompt is also in the README.)
+
+=== Prompt 8: Continue Prompt 7 after adding milo-prompt.js ===
+
+Prompt:
+I created public/milo-prompt.js. Please continue with Prompt 7 and connect the Get feedback button.
+
+What Codex did:
+Connected the Get feedback button in public/index.html to the Space's /chat endpoint. The page imports MILO_SYSTEM_PROMPT from ./milo-prompt.js and loads @gradio/client from jsDelivr, pinned to version 2.8.0. The request sends my text, Milo's system prompt, thinking off, a 200-token limit, and temperature 0.7. The page shows "Milo is thinking..." while waiting, then shows the reply, and shows the friendly message if the request fails. The button is disabled during a request. Only public/index.html was changed. No token was used. Codex did not run tests.
+
+Test result (Live Server):
+- Pressed Get feedback with a test sentence: the page showed "Milo is busy right now. Please try again in a moment." FAIL (see Manual test 07)
+
+=== Manual test 07: Find the cause of the failure ===
+
+Note: This was not a Codex prompt. I opened the browser Console (Option + Command + J) and pressed Get feedback again.
+
+Problem:
+The Console showed: "Milo feedback request failed: Error: You have exceeded your ZeroGPU quota (180s requested vs. 174s left). Try again in 19:48:54."
+
+Cause:
+The code reaches the Space and gets a real answer from Hugging Face. The free anonymous GPU quota was used up by my earlier tests.
+
+Decision:
+I did not create a Hugging Face token, because the repository and the website are public and anyone could copy a token from them. Instead, I wait for the quota to reset and test once.
+
+Result: The connection works. The live answer is blocked by the free quota until it resets. PARTIAL
+
+Retest after the quota reset: (fill in the date, the reply from Milo, and PASS or FAIL)
+Future improvement: call the model through a small server that keeps the token secret, so visitors do not depend on the free anonymous quota.
